@@ -1,0 +1,143 @@
+body {
+    /* Use a dark background and light text */
+    background-color: #121212;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Ensure the container takes full height */
+    height: 100vh; 
+    box-sizing: border-box;
+}
+.sub-container {
+    display: flex;
+    width: 50%;
+    max-width: 1200px;
+}
+.chat-input{
+    flex-direction: row;
+    align-items: left;
+    
+    /* --- EDITED --- */
+    /* Remove width: 100% and max-width: none */
+    /* Now it will respect the .sub-container width (50%) */
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: #1e1e1e;
+    border-top: 1px solid #333;
+    
+    /* We also need to explicitly set width here to match .chat-feed */
+    width: 50%;
+    max-width: 1200px;
+}
+.chat-feed{
+    flex-direction: column;  
+    align-items: left;
+    /* Make chat feed fill available space */
+    flex-grow: 1; 
+    width: 50%;
+    max-width: 1200px;
+    overflow: hidden; /* Hide overflow until chat-box handles it */
+}
+input{
+    display: inline;
+    padding: 10px;
+    margin: 10px 10px 0 0;
+    height: 20px;
+    /* Dark input fields */
+    background-color: #333;
+    color: #FFFFFF;
+    border: 1px solid #555;
+    border-radius: 5px;
+}
+.chat-input-name {
+    width: 20%;
+}
+.chat-input-msg{
+    /* Use flex-grow to fill remaining space */
+    width: auto;
+    flex-grow: 1;
+}
+button{
+    height: 42px; /* Match input height */
+    margin-top: 10px;
+    background-color: #007BFF; /* A bright color for buttons */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 0 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+/* Style for the new image button */
+#image-button {
+    background-color: #444;
+    margin-left: 5px;
+}
+/* Hide the actual file input */
+#image-input {
+    display: none;
+}
+.chat-header{
+    margin-top: 10px;
+    font-size: 24px;
+    text-align: center;
+    padding-bottom: 10px;
+    color: #007BFF;
+}
+.chat-box{
+    /* Make chat box fill the feed area */
+    height: 100%; 
+    padding-left: 5px;
+    overflow: auto; /* Enable scrolling */
+    border: 2px solid #333;
+    border-radius: 5px;
+    background-color: #1e1e1e;
+}
+p{
+    /* This rule is no longer used, we use .message-item */
+    overflow-wrap: break-word;
+}
+
+/* New styles for individual messages */
+.message-item {
+    padding: 8px 10px;
+    overflow-wrap: break-word;
+}
+/* Add alternating background colors for readability */
+.message-item:nth-child(even) {
+    background-color: #2a2a2a;
+}
+.message-name {
+    font-weight: bold;
+    color: #007BFF; /* Match header color */
+    margin-right: 5px;
+}
+.message-text {
+    /* Standard text color */
+    color: #FFFFFF;
+}
+.message-image {
+    /* Constrain image size */
+    max-width: 90%;
+    max-height: 250px;
+    border-radius: 5px;
+    margin-top: 5px;
+    border: 1px solid #555;
+}
+
+@media (max-width: 800px) {
+    /* --- EDITED --- */
+    /* Apply 95% width to .chat-input as well on mobile */
+    .sub-container, .chat-feed, .chat-input {
+        width: 95%; /* Use more screen width on mobile */
+    }
+    .chat-input-name {
+        width: 25%;
+    }
+}
+
